@@ -1,118 +1,86 @@
-# Aprendo IA Jugando en Santiago — Etapa 11 (auditoría EP2 + corrección GPS)
+# Aprendo IA Jugando en Santiago
 
-Aplicación Android nativa desarrollada con **Kotlin, Jetpack Compose, MVVM, Room (SQLite)** para el proyecto académico de **Triskeledu SpA**. Es la continuidad de las Etapas 1–10; integra roles **Administrador**, **Creador de Contenido** y **Cliente/Jugador**.
+Aplicación móvil educativa del caso de **Triskeledu SpA**. Permite descubrir lugares de Santiago mediante QR, acceder a cápsulas de IA y obtener puntos por actividades turísticas. Proyecto académico de la asignatura **DSY1105 – Desarrollo de Aplicaciones Móviles, Evaluación Parcial 2 (EP2)**.
 
-**Asignatura:** DSY1105 — Desarrollo de Aplicaciones Móviles (EP2).  
-**Sección / equipo:** 006D / Selección Chilena 2014.  
-**Integrante 1:** Johan Codoceo Carvajal 
-**Repositorio GitHub:** https://github.com/johcodoceo/AprendoIAJugandoSantiago.git  
-**Tablero Trello:** https://trello.com/invite/b/6ad58e1411b90b4fb004417b/ATTI51d79994286a02c110f72b99cc46d1f2FCE131BB/aprendo-ia-jugando-en-santiago-ep2
+## Integrantes y entrega
 
-## Funcionalidades
+- **Integrante 1:** [completar nombre y apellido real]
+- **Integrante 2:** [completar nombre y apellido real]
+- **Sección:** [confirmar sección de este equipo]
+- **Número de equipo:** [completar]
+- **Docente:** [completar si corresponde]
+- **Repositorio público:** [pegar URL real después de publicarlo]
+- **Tablero Trello:** [pegar URL real después de crearlo]
 
-- Bienvenida y selección/registro de varios jugadores locales; login por contraseña.
-- Cuentas fijas académicas: **Admin / 123** y **GenCont / 123**.
-- Dashboard, mapa OpenStreetMap de Santiago, GPS y detalles de lugares.
-- Escáner QR CameraX/ML Kit, verificación de contenido del catálogo, recompensa **+10** única por jugador/lugar.
-- Reproductor de cápsulas YouTube o MP4 HTTPS dentro de la aplicación; videos vistos sin contador duplicado.
-- Selfie turística con fotografía en galería, detección de rostro + QR y recompensa académica **+100** única por jugador/lugar.
-- Colección de QR, historial de actividades, puntajes, progreso hacia una meta referencial de 10.000 puntos.
-- Perfil del jugador, avatar, contraseña, preferencias y cambio de usuario.
-- Centro de **notificaciones locales Android** (no Firebase push remoto).
-- Admin: crear y editar lugares, gestionar jugadores, publicar/retirar cápsulas y generar QR PNG.
-- GenCont: crear/editar cápsulas de IA en borrador; sólo Admin puede publicarlas.
-- **Corrección E11:** los borradores no aparecen como desafíos para jugadores; los lugares previamente descubiertos siguen visibles tras su retiro; las seis cápsulas iniciales quedan protegidas frente a borrado y resembrado automático.
+> **Etapa 12**: preparación de entrega y colaboración. No se alteró la lógica de la aplicación probada con GPS y selfie CameraX en teléfonos Samsung. `applicationId`, `versionCode` y **Room v8** se mantienen.
 
-- **Corrección GPS posterior a E11:** búsqueda de ubicación más fiable con Fused Location, recuperación mediante red/GPS, mensajes diagnósticos y cancelación segura. Véase [`GUIA_CORRECCION_GPS_ETAPA11.md`](GUIA_CORRECCION_GPS_ETAPA11.md).
+## Tecnologías
 
-## Arquitectura del proyecto
+Kotlin, Jetpack Compose, MVVM, Room sobre SQLite, StateFlow, Navigation Compose, CameraX, ML Kit (QR y rostro), OpenStreetMap/osmdroid, Fused Location Provider y notificaciones locales de Android.
+
+## Funcionalidades principales
+
+1. Bienvenida, registro, selección e ingreso de varios jugadores con datos separados.
+2. Roles de demostración: **Admin / 123**, **GenCont / 123** y Clientes registrados.
+3. Dashboard, mapa de Santiago, ubicación GPS y detalle de puntos.
+4. Cámara integrada para QR: **+10 puntos una sola vez por QR/jugador**.
+5. Reproducción de videos YouTube/MP4 y registro de visualizaciones.
+6. Selfie turística con CameraX integrada: requiere **rostro y QR correcto en la misma foto**, guarda foto válida y otorga **+100 puntos una vez por lugar/jugador**.
+7. Colección, historial, progreso de lugares y meta visual de 10.000 puntos.
+8. Perfil, preferencias y centro de notificaciones **locales**.
+9. Administración de lugares y publicación de cápsulas; GenCont edita borradores, Admin publica y genera QR.
+
+## Abrir en Android Studio
+
+1. Clonar el repositorio (o descomprimir el ZIP) y abrir la carpeta raíz del proyecto que contiene `settings.gradle.kts`.
+2. **Verificar la presencia de** `gradle/wrapper/gradle-wrapper.jar`. No venía en el ZIP original de las etapas; se debe copiar desde el **proyecto Android Studio ya funcional**, conservando su `gradle-wrapper.properties` y **subiendo el JAR oficial al repositorio**.
+3. Usar Android Studio con **JDK 17**, **SDK 35**; sincronizar Gradle con conexión a Internet.
+4. Ejecutar `app` en un dispositivo Android 8.0+ (`minSdk 26`). En Windows se puede usar `gradlew.bat`; en macOS/Linux, `./gradlew`.
+5. Si actualizas la aplicación existente, usar el mismo teléfono y la misma firma de depuración. **No desinstalar ni borrar datos** si se quiere conservar la BD local de etapas anteriores.
+
+```powershell
+.\gradlew.bat testDebugUnitTest
+.\gradlew.bat assembleDebug
+```
+
+Si el proyecto no sincroniza, verificar primero JDK, SDK y `gradle-wrapper.jar`. Un compilado correcto en el equipo debe verificarse; este ZIP no contiene un APK validado aquí.
+
+## Demostración para la EP2
+
+- Registrar dos jugadores y comprobar validaciones.
+- Entrar como Admin, GenCont y Cliente y verificar permisos por rol.
+- Abrir mapa y usar **Mi ubicación** en un Samsung físico con permiso preciso.
+- Escanear QR: primer escaneo **+10**, repetido **+0**; cambiar de jugador.
+- Reproducir una cápsula, revisar colección e historial.
+- Tomar selfie con rostro + QR: primera válida **+100**, repetida **+0**.
+- Cambiar perfil, revisar persistencia y notificación local.
+
+Los códigos académicos están en [`QR_PRUEBA/`](QR_PRUEBA/). La evidencia de estas pruebas, con fecha/dispositivo, debe adjuntarse **solo después de ejecutarlas**.
+
+## Arquitectura
 
 ```text
 app/src/main/java/cl/triskeledu/aprendoia/
-├── data/local/            # Entidades, DAOs, Room 8, migraciones 1→8
-├── data/repository/       # Acceso a datos, puntos, control de duplicados
-├── domain/                # Validadores, cálculo de progreso, reglas de QR
-├── platform/              # GPS, cámara/fotos, notificaciones locales, QR PNG
-└── ui/
-    ├── navigation/       # Rutas Compose por rol
-    ├── screen/           # Pantallas Jetpack Compose
-    ├── components/       # UI reutilizable
-    ├── viewmodel/        # StateFlows, lógica de presentación
-    └── theme/
+  data/local/        # Room: entidades, DAOs y migraciones hasta v8
+  data/repository/   # Acceso a datos y reglas de persistencia
+  domain/            # Validaciones y reglas de negocio
+  platform/          # CameraX, GPS, notificaciones, fotos, QR
+  ui/screen/         # Pantallas Compose
+  ui/viewmodel/      # MVVM, estado y lógica visual
+  ui/navigation/     # Rutas y navegación por roles
 ```
 
-## Ejecución en Android Studio
+## Colaboración y entrega
 
-1. Descomprime el ZIP, abre `AprendoIA_Etapa11` mediante **File → Open**.
-2. Si falta `gradle/wrapper/gradle-wrapper.jar`, cópialo del proyecto de la **Etapa 10** que ya te funcionaba. El ZIP contiene scripts Gradle y propiedades, pero no el archivo JAR oficial.
-3. Configura **JDK 17** y **Android SDK 35**, sincroniza Gradle y ejecuta en Android 8+ (`minSdk 26`).
-4. Conserva el mismo `applicationId` y firma de depuración, sin desinstalar, para mantener los datos de Etapa 10. **Room sigue en versión 8; no hay migración nueva.**
-5. Para pruebas de código: `./gradlew testDebugUnitTest` y `./gradlew assembleDebug` con wrapper completo; para pruebas SQL locales: `python COMPROBACION_ETAPA11.py`.
-6. La aplicación necesita Internet para mapa y video, y permisos de cámara/ubicación/notificaciones para algunas funciones. Recomendada en teléfono físico para selfies.
+Consulta [`docs/GUIA_GITHUB_PASO_A_PASO.md`](docs/GUIA_GITHUB_PASO_A_PASO.md), [`docs/TABLERO_TRELLO.md`](docs/TABLERO_TRELLO.md), [`docs/CONTROL_EP2.md`](docs/CONTROL_EP2.md) y [`docs/REGISTRO_PRUEBAS.md`](docs/REGISTRO_PRUEBAS.md).
 
-**El paquete corregido conserva Room 8 y usa `versionCode 16` para actualizar sobre Etapa 11 sin desinstalar.**
+Los commits, revisiones y estados del tablero tienen que reflejar **trabajo real** de cada integrante. La rúbrica asigna **20%** a colaboración GitHub + Trello. El equipo debe verificar la fecha del docente, entregar código fuente en AVA grupal y **activar AVA individual por persona**. Evitar cualquier cambio de repositorio después del cierre y antes de la defensa, según la pauta.
 
-**Estado de validación:** se verificaron scripts SQLite y pruebas de regresión locales. **No se generó ni ejecutó un APK en este entorno** por falta de SDK Android. El equipo debe validar la compilación, el comportamiento y permisos en un dispositivo/emulador.
+## Limitaciones y requisitos futuros
 
-## Documentación de entrega
-
-- [`GUIA_ETAPA_11_AUDITORIA_ENTREGA.md`](GUIA_ETAPA_11_AUDITORIA_ENTREGA.md): instalación y pruebas guiadas.
-- [`AUDITORIA_RUBRICA_EP2.md`](AUDITORIA_RUBRICA_EP2.md): indicadores 15/15/10/10/15/20/15 y evidencia pendiente.
-- [`PLAN_GITHUB_TRELLO.md`](PLAN_GITHUB_TRELLO.md): instrucciones para colaboración y AVA.
-- [`QR_PRUEBA/`](QR_PRUEBA/): códigos académicos de los seis lugares iniciales.
-
-## Consideraciones importantes
-
-- Los QR creados desde Admin se guardan en el **SQLite del mismo dispositivo**; la publicación no sincroniza otros teléfonos.
-- El anexo general solicita cápsulas de dos temas por estudiante, logo Triskeledu y frase obligatoria: el equipo debe producir y entregar ese material según las asignaciones del docente.
-- Las contraseñas de demostración `123` fueron exigidas por el caso; no son seguras para uso en producción.
-- Antes de entrega, sustituir marcadores de nombres/URLs, y comprobar que **cada integrante** cumple los requisitos AVA y GitHub/Trello.
-
-
-## Revisión GPS v2 para Samsung S22 / S25
-
-Esta distribución añade solicitudes activas de localización, alternativa red/GPS, diagnóstico visible y acciones para abrir ajustes o copiar el error. La corrección GPS se introdujo inicialmente con `versionCode = 13`; la versión consolidada actual es **16**. Room sigue en versión 8. Consulta `GUIA_GPS_V2_SAMSUNG.md`.
-
-**Importante:** la compilación Android y el resultado GPS deben verificarse en el dispositivo; las comprobaciones automatizadas disponibles no sustituyen esta prueba.
-
-
-## Corrección de selfie Samsung (GPS v2 + Selfie v3)
-
-Esta versión agrega una corrección a la captura de selfies: la cámara del dispositivo recibe
-un URI temporal de `FileProvider` con permisos de lectura y escritura. **No recibe un URI
-de MediaStore pendiente**, lo cual puede provocar errores en algunas aplicaciones de cámara.
-Solo cuando ML Kit confirma rostro y QR del lugar se copia la imagen a la galería y se
-registra la bonificación. Para diagnosticar cámara vs. validación existe el botón **Elegir
-fotografía de la galería** con Android Photo Picker.
-
-La base Room continúa en la **versión 8**, no se desinstala la versión anterior.
-Revisa `GUIA_CORRECCION_SELFIE_SAMSUNG.md`. El GPS v2 se conserva.
-
-
-## Mejora de reconocimiento de QR en selfie (actualización v4)
-
-La validación requiere **rostro y QR del lugar en la misma fotografía**. Primero analiza la imagen completa y, cuando no puede confirmar el QR, prueba varias zonas de la fotografía con superposición y versiones en espejo para cámaras frontales. Se lee EXIF para corregir la orientación en los recortes. La validación devuelve mensajes diferentes si no detecta el rostro, si el QR es ilegible o si es un QR de otro lugar.
-
-La aplicación NO suma puntos por una fotografía donde solamente aparece el rostro ni acepta un QR de otro lugar. No cambia el GPS corregido ni Room 8. Consulta `GUIA_CORRECCION_RECONOCIMIENTO_SELFIE_QR.md`.
-
-**Validación pendiente:** compilar en Android Studio y probar fotografías reales en Samsung S22/S25.
-
-
-## Revisión selfie CameraX interna (corrección de cierre de Cámara Samsung)
-
-A partir de esta versión, **Selfie turística abre una cámara integrada en la aplicación**
-(`SelfieCameraCapture.kt`), igual que el escáner QR, en lugar de llamar a la aplicación
-**Cámara** de Samsung con `TakePicture`. Incluye vista previa, botón para alternar entre
-cámara frontal y trasera, captura a archivo temporal, validación de rostro+QR por ML Kit,
-y guardado en galería solamente si supera la validación. Se mantiene elegir fotografía desde
-la galería. Mejora adicional: el validador redimensiona antes del primer análisis para
-reducir consumo de RAM en fotografías grandes.
-
-Prueba primero que la **cámara integrada abra y capture sin mostrar el diálogo de error
-"Cámara continúa fallando"** y después el reconocimiento de QR+rostro. Si la Cámara de
-Samsung también se cierra al abrirla fuera de Aprendo IA, existe además un problema del
-sistema que debe diagnosticarse por separado.
-
-Ver `GUIA_CORRECCION_CAMARA_INTERNA_SAMSUNG.md`. Versión Android 16, Room 8, misma
-firma y `applicationId`. No desinstalar si se desea conservar datos. Sin SDK Android en
-este entorno, el código **no se ha compilado ni ejecutado en un teléfono**.
+- El contenido creado se guarda en SQLite local; no se sincroniza entre teléfonos.
+- Las notificaciones son **locales**, no push remotas de Firebase (requisito del caso ampliado pendiente).
+- Los videos de ejemplo no sustituyen las **dos cápsulas asignadas por estudiante**, que requieren logo Triskeledu e introducción estipulada en el caso.
+- Las credenciales `123` existen **sólo por exigencia del caso académico**; no deben reutilizarse en producción.
+- La selfie comprueba rostro + QR, pero no identidad ni ubicación física.
+- Nunca subir a GitHub `local.properties`, llaves de firma ni secretos.

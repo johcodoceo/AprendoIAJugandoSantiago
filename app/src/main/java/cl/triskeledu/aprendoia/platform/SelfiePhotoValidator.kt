@@ -66,20 +66,20 @@ class SelfiePhotoValidator(private val context: Context, private val qrDao: QrDa
                 faceFound && qrResult == QrResult.MATCH -> PhotoCheck.Verified
                 !faceFound && qrResult == QrResult.MATCH -> PhotoCheck.Invalid(
                     "El QR del lugar se reconoció, pero no se detectó un rostro. " +
-                            "Muestra tu cara completa, de frente y con buena iluminación."
+                        "Muestra tu cara completa, de frente y con buena iluminación."
                 )
                 !faceFound -> PhotoCheck.Invalid(
                     "No se reconoció un rostro. Asegúrate de mostrar tu cara y el QR " +
-                            "en la misma fotografía, con iluminación uniforme."
+                        "en la misma fotografía, con iluminación uniforme."
                 )
                 qrResult == QrResult.OTHER -> PhotoCheck.Invalid(
                     "Se reconoció tu rostro y un QR, pero el código no corresponde " +
-                            "a este lugar o fue modificado. Usa el QR publicado desde Admin."
+                        "a este lugar o fue modificado. Usa el QR publicado desde Admin."
                 )
                 else -> PhotoCheck.Invalid(
                     "Se reconoció tu rostro, pero el QR no se pudo leer. " +
-                            "Acerca el código, mantenlo bien enfocado y evita reflejos. " +
-                            "Prueba con un QR impreso grande o con la cámara trasera."
+                        "Acerca el código, mantenlo bien enfocado y evita reflejos. " +
+                        "Prueba con un QR impreso grande o con la cámara trasera."
                 )
             }
         } finally {
