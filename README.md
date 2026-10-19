@@ -3,11 +3,10 @@
 Aplicación Android nativa desarrollada con **Kotlin, Jetpack Compose, MVVM, Room (SQLite)** para el proyecto académico de **Triskeledu SpA**. Es la continuidad de las Etapas 1–10; integra roles **Administrador**, **Creador de Contenido** y **Cliente/Jugador**.
 
 **Asignatura:** DSY1105 — Desarrollo de Aplicaciones Móviles (EP2).  
-**Sección / equipo:** completar con datos oficiales antes de entregar.  
-**Integrante 1:** completar nombre y apellido.  
-**Integrante 2:** completar nombre y apellido.  
-**Repositorio GitHub:** colocar URL pública una vez publicada.  
-**Tablero Trello:** colocar URL compartida una vez publicado.
+**Sección / equipo:** 006D / Selección Chilena 2014.  
+**Integrante 1:** Johan Codoceo Carvajal 
+**Repositorio GitHub:** https://github.com/johcodoceo/AprendoIAJugandoSantiago.git  
+**Tablero Trello:** https://trello.com/invite/b/6ad58e1411b90b4fb004417b/ATTI51d79994286a02c110f72b99cc46d1f2FCE131BB/aprendo-ia-jugando-en-santiago-ep2
 
 ## Funcionalidades
 
