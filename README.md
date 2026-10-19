@@ -4,13 +4,10 @@ Aplicación móvil educativa del caso de **Triskeledu SpA**. Permite descubrir l
 
 ## Integrantes y entrega
 
-- **Integrante 1:** [completar nombre y apellido real]
-- **Integrante 2:** [completar nombre y apellido real]
-- **Sección:** [confirmar sección de este equipo]
-- **Número de equipo:** [completar]
-- **Docente:** [completar si corresponde]
-- **Repositorio público:** [pegar URL real después de publicarlo]
-- **Tablero Trello:** [pegar URL real después de crearlo]
+Asignatura: DSY1105 — Desarrollo de Aplicaciones Móviles (EP2).
+Sección / equipo: 006D / Selección Chilena 2014.
+Integrante 1: Johan Codoceo Carvajal Repositorio GitHub: https://github.com/johcodoceo/AprendoIAJugandoSantiago.git
+Tablero Trello: https://trello.com/invite/b/6ad58e1411b90b4fb004417b/ATTI51d79994286a02c110f72b99cc46d1f2FCE131BB/aprendo-ia-jugando-en-santiago-ep2
 
 > **Etapa 12**: preparación de entrega y colaboración. No se alteró la lógica de la aplicación probada con GPS y selfie CameraX en teléfonos Samsung. `applicationId`, `versionCode` y **Room v8** se mantienen.
 
