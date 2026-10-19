@@ -1,0 +1,9 @@
+QR DE DEMOSTRACIÓN — APRENDO IA JUGANDO EN SANTIAGO
+
+1) Abre la app en tu teléfono Android, inicia sesión como jugador y pulsa Escáner QR.
+2) Muestra esta lámina en un monitor, otra pantalla o impresa (NO en la misma pantalla que escanea).
+3) Da permiso a la cámara, apunta a un QR. Cada QR suma 10 puntos SOLO la primera vez por jugador.
+4) En Android Emulator habilita una cámara real/virtual en AVD Settings → Camera.
+5) Estos códigos y videos son material de prueba; no indican QR instalados en la ciudad.
+6) Los enlaces externos a 3Blue1Brown son ejemplos; reemplázalos por los videos asignados por el docente.
+7) No edites manualmente los datos JSON; se validan contra los registros locales.
