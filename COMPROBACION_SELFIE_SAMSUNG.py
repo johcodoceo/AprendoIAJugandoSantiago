@@ -21,8 +21,8 @@ checks={
  'Análisis de imagen grande escalada': 'inSampleSize' in validator and 'InputImage.fromBitmap(bitmap, 0)' in validator,
  'Alternativa de galería': 'ActivityResultContracts.PickVisualMedia()' in ui,
  'Conserva GPS v2': 'requestLocationUpdates' in (src/'platform/DeviceLocation.kt').read_text(),
- 'Conserva Room v8': 'version = 8' in (src/'data/local/AppDatabase.kt').read_text(),
- 'Versión actualizada': 'versionCode = 16' in (r/'app/build.gradle.kts').read_text(),
+ 'Conserva Room v9': 'version = 9' in (src/'data/local/AppDatabase.kt').read_text(),
+ 'Versión actualizada': 'versionCode = 19' in (r/'app/build.gradle.kts').read_text(),
 }
 ET.parse(r/'app/src/main/AndroidManifest.xml')
 ET.parse(r/'app/src/main/res/xml/selfie_file_paths.xml')

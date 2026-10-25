@@ -1,51 +1,42 @@
 package cl.triskeledu.aprendoia.ui.screen
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.foundation.Image
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import cl.triskeledu.aprendoia.R
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CollectionsBookmark
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Logout
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cl.triskeledu.aprendoia.data.local.PlayerEntity
+import cl.triskeledu.aprendoia.ui.components.AdventureButton
+import cl.triskeledu.aprendoia.ui.components.AppSecondaryButton
+import cl.triskeledu.aprendoia.ui.components.PlacePhoto
 import cl.triskeledu.aprendoia.ui.components.PlayerBottomNavigation
 import cl.triskeledu.aprendoia.ui.components.PlayerTab
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Notifications
+import cl.triskeledu.aprendoia.ui.theme.RewardGold
 
+/** Inicio renovado: resumen breve, descubrimiento visual y acciones prioritarias. */
 @Composable
 fun DashboardScreen(
     player: PlayerEntity,
@@ -59,101 +50,133 @@ fun DashboardScreen(
     onOpenNotifications: () -> Unit,
     unreadNotifications: Int
 ) {
-    val progress by animateFloatAsState(targetValue = (player.score / 10_000f).coerceIn(0f, 1f),
-        animationSpec = tween(900), label = "Progreso jugador")
+    val displayScore = remember { mutableIntStateOf(0) }
+    LaunchedEffect(player.score) { displayScore.intValue = player.score }
+    val animatedScore by animateIntAsState(displayScore.intValue, animationSpec = tween(750), label = "Contador de puntos")
+    val progress by animateFloatAsState(
+        targetValue = (player.score / 10000f).coerceIn(0f, 1f),
+        animationSpec = tween(850), label = "Progreso del jugador"
+    )
     Scaffold(bottomBar = {
         PlayerBottomNavigation(PlayerTab.HOME, {}, onOpenMap, onOpenScanner, onOpenCollection, onOpenProfile)
-    }) { padding ->
+    }) { inner ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
+            Modifier.fillMaxSize().padding(inner).verticalScroll(rememberScrollState())
+                .padding(horizontal = 18.dp, vertical = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text("¡Hola, ${player.name}! 👋", fontSize = 25.sp, fontWeight = FontWeight.Bold)
-            Text("Sigue explorando Santiago", style = MaterialTheme.typography.bodyMedium)
-            Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp)) {
-                Row(modifier = Modifier.background(Brush.horizontalGradient(listOf(Color(0xFF1769E8), Color(0xFF8134C7))))
-                    .fillMaxWidth().padding(22.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Icon(Icons.Default.EmojiEvents, null, tint = Color.White)
-                    Column {
-                        Text("${player.score} puntos", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                        Text("Puntaje acumulado", color = Color.White.copy(alpha = .9f))
-                    }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("¡Hola, ${player.name}!", fontSize = 26.sp, fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.onSurface)
+                    Text("Tu aventura por Santiago continúa ✨", style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                Icon(Icons.Default.AutoAwesome, contentDescription = null,
+                    modifier = Modifier.size(32.dp), tint = MaterialTheme.colorScheme.secondary)
+            }
+            Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)) {
+                Column(Modifier.fillMaxWidth().background(Brush.linearGradient(
+                    listOf(Color(0xFF3438A8), Color(0xFF2E74EB), Color(0xFF008C98))))
+                    .padding(21.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+                        Icon(Icons.Default.EmojiEvents, contentDescription = null,
+                            modifier = Modifier.size(39.dp), tint = RewardGold)
+                        Column {
+                            Text("MIS RECOMPENSAS", color = Color.White.copy(alpha = .86f),
+                                style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                            Text("$animatedScore puntos", fontSize = 31.sp,
+                                fontWeight = FontWeight.ExtraBold, color = Color.White)
+                        }
+                    }
+                    LinearProgressIndicator(progress = { progress },
+                        modifier = Modifier.fillMaxWidth().height(9.dp),
+                        color = RewardGold, trackColor = Color.White.copy(alpha = .28f))
+                    Text("${player.score} de 10.000 puntos · ${(progress * 100).toInt()}% de la meta",
+                        color = Color.White, style = MaterialTheme.typography.labelMedium)
+                }
+            }
+            Text("Tus logros", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                AchievementCard("${player.qrFound}", "QR encontrados", Color(0xFFE3ECFF), Modifier.weight(1f))
+                AchievementCard("${player.videosSeen}", "Videos vistos", Color(0xFFD8F6F1), Modifier.weight(1f))
+                AchievementCard("${player.placesVisited}", "Lugares", Color(0xFFFFE8BA), Modifier.weight(1f))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                AchievementCard("${player.selfiesCompleted}", "Selfies válidas", Color(0xFFF0E4FF), Modifier.weight(1f))
+                AchievementCard("+${player.selfiesCompleted * 100}", "Puntos por selfies", Color(0xFFFFDFDB), Modifier.weight(1f))
+            }
+            Card(shape = RoundedCornerShape(22.dp), modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
+                Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    Box(Modifier.fillMaxWidth().height(190.dp), contentAlignment = Alignment.BottomStart) {
+                        Image(painter = painterResource(R.drawable.santiago_portada),
+                            contentDescription = "Portada panorámica de Santiago",
+                            modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
+                            listOf(Color.Transparent, Color(0xCD102650)))))
+                        Column(Modifier.padding(16.dp)) {
+                            Text("SANTIAGO TE ESPERA", color = Color(0xFFFFD977),
+                                fontWeight = FontWeight.Black, style = MaterialTheme.typography.labelLarge)
+                            Text("¡Tu próxima aventura comienza aquí!", color = Color.White,
+                                fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleMedium)
+                        }
+                    }
+                    Text("Explora lugares, aprende inteligencia artificial y desbloquea premios.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            Text("¿Qué quieres hacer hoy?", style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold)
+            AdventureButton("Explorar lugares de Santiago", onOpenMap, Modifier.fillMaxWidth())
+            AdventureButton("Escanear QR y ganar puntos", onOpenScanner, Modifier.fillMaxWidth())
+            AppSecondaryButton(onClick = onOpenCollection, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.CollectionsBookmark, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text("Mis descubrimientos")
+            }
+            AppSecondaryButton(onClick = onOpenProgress, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.EmojiEvents, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text("Ver puntaje y progreso")
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MetricCard(player.qrFound.toString(), "QR", Modifier.weight(1f))
-                MetricCard(player.videosSeen.toString(), "Videos", Modifier.weight(1f))
-                MetricCard(player.placesVisited.toString(), "Lugares", Modifier.weight(1f))
-            }
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                    MetricCard(player.selfiesCompleted.toString(), "Selfies (+100)", Modifier.weight(1f))
-                    MetricCard((player.selfiesCompleted * 100).toString(), "Puntos selfies", Modifier.weight(1f))
+                AppSecondaryButton(onClick = onOpenHistory, modifier = Modifier.weight(1f)) {
+                    Icon(Icons.Default.History, contentDescription = null)
+                    Text(" Historial")
+                }
+                AppSecondaryButton(onClick = onOpenNotifications, modifier = Modifier.weight(1f)) {
+                    Icon(Icons.Default.Notifications, contentDescription = null)
+                    Text(" Avisos ($unreadNotifications)")
                 }
             }
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Tu progreso", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(11.dp),
-                        trackColor = Color(0xFFDBE6F7))
-                    Text("${player.score} de 10.000 puntos · ${(progress * 100).toInt()}%",
-                        style = MaterialTheme.typography.bodySmall)
-                }
-            }
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                    Text("¡Tu próxima aventura te espera!", fontWeight = FontWeight.Bold)
-                    Text("Explora Santiago, escanea un QR de práctica y descubre videos educativos de Inteligencia Artificial.")
-                    Text("Cada QR válido aporta 10 puntos una sola vez por jugador.", style = MaterialTheme.typography.bodySmall)
-                }
-            }
-            Button(onClick = onOpenMap, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.LocationOn, null)
-                Text("  Explorar mapa de Santiago")
-            }
-            Button(onClick = onOpenScanner, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.QrCodeScanner, null)
-                Text("  Abrir escáner QR")
-            }
-            Button(onClick = onOpenCollection, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.CollectionsBookmark, null)
-                Text("  Mis descubrimientos")
-            }
-            Button(onClick = onOpenProgress, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.EmojiEvents, contentDescription = null)
-                Text("  Ver puntaje y progreso")
-            }
-            TextButton(onClick = onOpenHistory, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.History, null)
-                Text("  Ver historial")
-            }
-            Button(onClick = onOpenNotifications, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.Notifications, null)
-                Text("  Notificaciones ($unreadNotifications sin leer)")
-            }
-            Button(onClick = onOpenProfile, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.Person, null)
-                Text("  Mi perfil y configuración")
+            TextButton(onClick = onOpenProfile, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.Person, contentDescription = null)
+                Text(" Mi perfil y configuración")
             }
             TextButton(onClick = onLogout, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.Logout, null)
-                Spacer(Modifier.padding(4.dp))
-                Text("Cambiar de jugador")
+                Icon(Icons.Default.Logout, contentDescription = null)
+                Text(" Cambiar jugador")
             }
         }
     }
 }
 
 @Composable
-private fun MetricCard(value: String, title: String, modifier: Modifier = Modifier) {
-    Card(modifier = modifier) {
-        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 17.dp),
-            verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(value, modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            Text(title, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+private fun AchievementCard(value: String, label: String, color: Color, modifier: Modifier = Modifier) {
+    Card(modifier = modifier, shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = color)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 15.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(value, fontWeight = FontWeight.Black, fontSize = 22.sp,
+                color = Color(0xFF183A64), textAlign = TextAlign.Center)
+            Text(label, style = MaterialTheme.typography.labelSmall,
+                color = Color(0xFF385573), textAlign = TextAlign.Center)
         }
     }
 }

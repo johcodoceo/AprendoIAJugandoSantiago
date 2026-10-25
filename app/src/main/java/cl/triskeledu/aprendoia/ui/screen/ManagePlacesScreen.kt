@@ -1,5 +1,7 @@
 package cl.triskeledu.aprendoia.ui.screen
 
+import cl.triskeledu.aprendoia.ui.components.AppSecondaryButton as OutlinedButton
+import cl.triskeledu.aprendoia.ui.components.AppPrimaryButton as Button
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll

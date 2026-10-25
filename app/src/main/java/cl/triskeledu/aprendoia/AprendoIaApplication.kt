@@ -10,6 +10,7 @@ import cl.triskeledu.aprendoia.data.local.MIGRATION_4_5
 import cl.triskeledu.aprendoia.data.local.MIGRATION_5_6
 import cl.triskeledu.aprendoia.data.local.MIGRATION_6_7
 import cl.triskeledu.aprendoia.data.local.MIGRATION_7_8
+import cl.triskeledu.aprendoia.data.local.MIGRATION_8_9
 import cl.triskeledu.aprendoia.data.repository.LearningRepository
 import cl.triskeledu.aprendoia.data.repository.MapPointRepository
 import cl.triskeledu.aprendoia.data.repository.CatalogManagementRepository
@@ -32,7 +33,7 @@ class AprendoIaApplication : Application() {
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val database by lazy {
         Room.databaseBuilder(applicationContext, AppDatabase::class.java, "aprendo_ia.sqlite")
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8) // NO borrar datos de la etapa anterior
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9) // NO borrar datos de la etapa anterior
             .build()
     }
     val repository: PlayerRepository by lazy { PlayerRepository(database.playerDao()) }

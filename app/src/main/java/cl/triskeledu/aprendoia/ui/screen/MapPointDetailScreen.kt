@@ -1,9 +1,12 @@
 package cl.triskeledu.aprendoia.ui.screen
 
+import cl.triskeledu.aprendoia.ui.components.AppSecondaryButton as OutlinedButton
+import cl.triskeledu.aprendoia.ui.components.AppPrimaryButton as Button
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -12,21 +15,22 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.IconButton
+import cl.triskeledu.aprendoia.ui.components.SantiagoPhotos
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cl.triskeledu.aprendoia.data.local.MapPointEntity
+import cl.triskeledu.aprendoia.ui.components.PlacePhoto
+import cl.triskeledu.aprendoia.ui.components.AdventureButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,6 +53,9 @@ fun MapPointDetailScreen(
                 Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState()).padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                PlacePhoto(point.title, Modifier.fillMaxWidth().height(210.dp))
+                Text("${SantiagoPhotos.creditFor(point.title) ?: "Sin fotografía local para este lugar"}.",
+                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Icon(Icons.Default.LocationOn, null, tint = MaterialTheme.colorScheme.primary)
                 Text(point.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 Text(if (point.touristSpot) "Hito turístico" else "Punto cultural",
@@ -89,10 +96,7 @@ fun MapPointDetailScreen(
                     Icon(Icons.Default.LocationOn, null)
                     Text("  Ver en mapa")
                 }
-                Button(onClick = onScan, enabled = canScan, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Default.QrCodeScanner, null)
-                    Text("  Ir al escáner QR")
-                }
+                AdventureButton("Ir al escáner QR", onClick = onScan, enabled = canScan, modifier = Modifier.fillMaxWidth())
             }
         }
     }

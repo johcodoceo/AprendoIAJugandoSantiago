@@ -147,3 +147,12 @@ val MIGRATION_7_8 = object : Migration(7, 8) {
         db.execSQL("ALTER TABLE `qr_contents` ADD COLUMN `published` INTEGER NOT NULL DEFAULT 1")
     }
 }
+
+/** Mejora visual y formulario: agrega datos de contacto sin perder perfiles existentes. */
+val MIGRATION_8_9 = object : Migration(8, 9) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `players` ADD COLUMN `email` TEXT NOT NULL DEFAULT ''")
+        db.execSQL("ALTER TABLE `players` ADD COLUMN `phone` TEXT NOT NULL DEFAULT ''")
+        db.execSQL("ALTER TABLE `players` ADD COLUMN `address` TEXT NOT NULL DEFAULT ''")
+    }
+}

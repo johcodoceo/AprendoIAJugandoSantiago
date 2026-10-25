@@ -1,5 +1,7 @@
 package cl.triskeledu.aprendoia.ui.screen
 
+import cl.triskeledu.aprendoia.ui.components.AppSecondaryButton as OutlinedButton
+import cl.triskeledu.aprendoia.ui.components.AppPrimaryButton as Button
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -21,6 +23,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Badge
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Lock
@@ -31,7 +35,6 @@ import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,7 +42,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -95,6 +97,9 @@ fun ProfileScreen(
 ) {
     var name by rememberSaveable(player.id) { mutableStateOf(player.name) }
     var alias by rememberSaveable(player.id) { mutableStateOf(player.alias) }
+    var email by rememberSaveable(player.id) { mutableStateOf(player.email) }
+    var phone by rememberSaveable(player.id) { mutableStateOf(player.phone) }
+    var address by rememberSaveable(player.id) { mutableStateOf(player.address) }
     var avatar by rememberSaveable(player.id) { mutableIntStateOf(player.avatarId) }
     var errors by remember(player.id) { mutableStateOf(FormErrors()) }
     var notice by rememberSaveable(player.id) { mutableStateOf("") }
@@ -154,6 +159,18 @@ fun ProfileScreen(
                         isError = errors.alias != null, supportingText = { errors.alias?.let { Text(it) } },
                         singleLine = true, modifier = Modifier.fillMaxWidth()
                     )
+                    OutlinedTextField(value = email, onValueChange = { email = it; errors = errors.copy(email = null) },
+                        label = { Text("Correo electrónico") }, modifier = Modifier.fillMaxWidth(),
+                        leadingIcon = { Icon(Icons.Default.Email, null) },
+                        isError = errors.email != null, supportingText = { errors.email?.let { Text(it) } }, singleLine = true)
+                    OutlinedTextField(value = phone, onValueChange = { phone = it; errors = errors.copy(phone = null) },
+                        label = { Text("Teléfono") }, modifier = Modifier.fillMaxWidth(),
+                        leadingIcon = { Icon(Icons.Default.Phone, null) },
+                        isError = errors.phone != null, supportingText = { errors.phone?.let { Text(it) } }, singleLine = true)
+                    OutlinedTextField(value = address, onValueChange = { address = it; errors = errors.copy(address = null) },
+                        label = { Text("Dirección (opcional)") }, modifier = Modifier.fillMaxWidth(),
+                        leadingIcon = { Icon(Icons.Default.Place, null) },
+                        isError = errors.address != null, supportingText = { errors.address?.let { Text(it) } })
                     Text("Selecciona un avatar", fontWeight = FontWeight.SemiBold)
                     AvatarPicker(avatar) { avatar = it; notice = "" }
                     errors.avatar?.let { Text(it, color = MaterialTheme.colorScheme.error) }
@@ -163,7 +180,7 @@ fun ProfileScreen(
                     }
                     Button(
                         onClick = {
-                            onSaveProfile(PlayerEdit(name, alias, avatar), { errors = it }) {
+                            onSaveProfile(PlayerEdit(name, alias, avatar, email, phone, address), { errors = it }) {
                                 errors = FormErrors()
                                 notice = "Perfil guardado correctamente en SQLite."
                             }

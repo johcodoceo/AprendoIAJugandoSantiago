@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 project = Path(__file__).resolve().parent
 app = project / 'app/src/main/java/cl/triskeledu/aprendoia'
 srcdb = (app / 'data/local/AppDatabase.kt').read_text(encoding='utf8')
-assert 'version = 8' in srcdb, 'Etapa 11 reutiliza Room 8 y mantiene las tablas de la etapa 5'
+assert 'version = 9' in srcdb, 'Esta versión usa Room 9 y mantiene las tablas de la etapa 5'
 assert (app / 'ui/screen/CollectionScreen.kt').exists()
 assert (app / 'ui/screen/HistoryScreen.kt').exists()
 
@@ -59,4 +59,4 @@ with TemporaryDirectory() as td:
     assert len(get_events(2)) == 1
     db.close()
 print('OK: SQLite persistente, cronología, independencia por jugador, no duplicación, sin puntos extras y cascada.')
-print('OK: el esquema final Room 8 conserva las pantallas y relaciones de Etapa 5.')
+print('OK: el esquema final Room 9 conserva las pantallas y relaciones de Etapa 5.')

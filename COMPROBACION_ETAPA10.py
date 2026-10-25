@@ -67,6 +67,6 @@ assert_contains('platform/QrImageStore.kt',
                 '"aprendo_ia_qr"', '"pointId"', '"videoTitle"', '"videoUrl"', '"code"',
                 'MediaStore.Images.Media.EXTERNAL_CONTENT_URI')
 assert_contains('AprendoIaApplication.kt', 'MIGRATION_7_8')
-assert_contains('data/local/AppDatabase.kt', 'version = 8')
+assert_contains('data/local/AppDatabase.kt', 'version = 9')
 assert_contains('ui/screen/StaffScreen.kt', 'onManagePlaces', 'onManageCapsules')
 print('Etapa 10: 15 comprobaciones locales SQL/código OK')

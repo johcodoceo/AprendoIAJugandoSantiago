@@ -13,8 +13,8 @@ android {
         applicationId = "cl.triskeledu.aprendoia"
         minSdk = 26
         targetSdk = 35
-        versionCode = 16
-        versionName = "1.11-etapa11-gps-v2-selfie-camerax"
+        versionCode = 19
+        versionName = "1.14-fotos-usuario-ui"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -50,6 +50,7 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.8.5")
 
     implementation("org.osmdroid:osmdroid-android:6.1.20")
+    // Fotografías locales proporcionadas por el usuario en res/drawable-nodpi; no requieren red ni Coil.
     // Ubicación actual fiable en teléfonos con servicios Google; fallback Android sin ellos.
     implementation("com.google.android.gms:play-services-location:21.3.0")
 

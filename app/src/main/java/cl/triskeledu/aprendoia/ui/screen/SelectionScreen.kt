@@ -1,5 +1,10 @@
 package cl.triskeledu.aprendoia.ui.screen
 
+import cl.triskeledu.aprendoia.ui.components.AppPrimaryButton as Button
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,7 +21,6 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -61,8 +65,19 @@ fun SelectionScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
-                Text("Accesos del proyecto", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
-                Text("Las cuentas del equipo se encuentran predefinidas.", style = MaterialTheme.typography.bodySmall)
+                Card(Modifier.fillMaxWidth().padding(top = 8.dp), shape = RoundedCornerShape(22.dp)) {
+                    Column(Modifier.fillMaxWidth().background(Brush.horizontalGradient(
+                        listOf(Color(0xFF3258E8), Color(0xFF008B97)))).padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text("Elige tu aventura", color = Color.White,
+                            fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleLarge)
+                        Text("Accede como jugador o gestiona el contenido del proyecto.",
+                            style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = .92f))
+                    }
+                }
+                Text("Accesos del proyecto", style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(top = 13.dp), fontWeight = FontWeight.Bold)
+                Text("Las cuentas del equipo están predefinidas.", style = MaterialTheme.typography.bodySmall)
             }
             item {
                 SelectionCard("Administrador", "Admin", "Gestionar jugadores", null,

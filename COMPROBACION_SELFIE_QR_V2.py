@@ -25,9 +25,9 @@ checks = {
     'Recompensas sin duplicados': 'dao.alreadyRewarded(playerId, pointId)' in repository,
     'Guía de captura mejorada': 'un cuarto del ancho' in u,
     'GPS v2 presente': 'requestLocationUpdates' in (src/'platform/DeviceLocation.kt').read_text(),
-    'No migra SQLite': 'version = 8' in db,
+    'Room versión 9 conserva los datos': 'version = 9' in db,
     'Dependencia EXIF': 'androidx.exifinterface:exifinterface:1.3.7' in g,
-    'Version Android actualizada': 'versionCode = 16' in g,
+    'Version Android actualizada': 'versionCode = 19' in g,
 }
 ET.parse(root / 'app/src/main/AndroidManifest.xml')
 for key, condition in checks.items():

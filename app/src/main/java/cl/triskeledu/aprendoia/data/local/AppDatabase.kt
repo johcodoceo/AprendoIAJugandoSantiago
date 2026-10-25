@@ -5,7 +5,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [PlayerEntity::class, MapPointEntity::class, QrContentEntity::class, QrDiscoveryEntity::class, VideoWatchEntity::class, SelfieRewardEntity::class, PlayerPreferencesEntity::class, StaffPreferencesEntity::class, NotificationEntity::class],
-    version = 8,
+    version = 9,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

@@ -1,5 +1,6 @@
 package cl.triskeledu.aprendoia.ui.screen
 
+import cl.triskeledu.aprendoia.ui.components.AppPrimaryButton as Button
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build

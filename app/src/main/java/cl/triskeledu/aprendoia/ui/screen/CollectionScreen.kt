@@ -1,5 +1,7 @@
 package cl.triskeledu.aprendoia.ui.screen
 
+import cl.triskeledu.aprendoia.ui.components.AppSecondaryButton as OutlinedButton
+import cl.triskeledu.aprendoia.ui.components.AppPrimaryButton as Button
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,7 +25,6 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,7 +32,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cl.triskeledu.aprendoia.domain.CollectionEntry
+import cl.triskeledu.aprendoia.ui.components.PlacePhoto
 import cl.triskeledu.aprendoia.ui.components.PlayerBottomNavigation
 import cl.triskeledu.aprendoia.ui.components.PlayerTab
 import cl.triskeledu.aprendoia.ui.viewmodel.LearningUiState
@@ -165,12 +166,7 @@ private fun DiscoveryCard(item: CollectionEntry, onVideo: () -> Unit, onPoint: (
     ElevatedCard(Modifier.fillMaxWidth().animateContentSize()) {
         Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                // Miniatura local ilustrativa, no fotografía real ni QR físico.
-                Box(Modifier.size(74.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(15.dp)),
-                    contentAlignment = Alignment.Center) {
-                    Icon(Icons.Default.Place, contentDescription = null, modifier = Modifier.size(36.dp),
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer)
-                }
+                PlacePhoto(item.placeName, Modifier.size(78.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(item.placeName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(item.videoTitle, style = MaterialTheme.typography.bodyMedium)

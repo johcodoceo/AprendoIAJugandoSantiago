@@ -24,7 +24,8 @@ class PlayerRepository(private val dao: PlayerDao) {
             PlayerEntity(
                 name = input.name.trim(), alias = input.alias.trim(), aliasKey = aliasKey,
                 passwordHash = PasswordCodec.hash(salt, input.password),
-                salt = salt, avatarId = input.avatarId
+                salt = salt, avatarId = input.avatarId,
+                email = input.email.trim(), phone = input.phone.trim(), address = input.address.trim()
             )
         )
     }
@@ -38,7 +39,10 @@ class PlayerRepository(private val dao: PlayerDao) {
         val player = dao.findById(id) ?: throw PlayerNotFoundException()
         val aliasKey = key(input.alias)
         if (dao.findByAlias(aliasKey)?.id?.let { it != id } == true) throw DuplicateAliasException()
-        dao.update(player.copy(name = input.name.trim(), alias = input.alias.trim(), aliasKey = aliasKey, avatarId = input.avatarId))
+        dao.update(player.copy(name = input.name.trim(), alias = input.alias.trim(), aliasKey = aliasKey, avatarId = input.avatarId,
+            email = input.email?.trim() ?: player.email,
+            phone = input.phone?.trim() ?: player.phone,
+            address = input.address?.trim() ?: player.address))
     }
 
     suspend fun changePassword(id: Long, currentPassword: String, newPassword: String) {

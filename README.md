@@ -4,13 +4,10 @@ Aplicación móvil educativa del caso de **Triskeledu SpA**. Permite descubrir l
 
 ## Integrantes y entrega
 
-- **Integrante 1:** [completar nombre y apellido real]
-- **Integrante 2:** [completar nombre y apellido real]
-- **Sección:** [confirmar sección de este equipo]
-- **Número de equipo:** [completar]
-- **Docente:** [completar si corresponde]
-- **Repositorio público:** [pegar URL real después de publicarlo]
-- **Tablero Trello:** [pegar URL real después de crearlo]
+Asignatura: DSY1105 — Desarrollo de Aplicaciones Móviles (EP2).
+Sección / equipo: 006D / Selección Chilena 2014.
+Integrante 1: Johan Codoceo Carvajal Repositorio GitHub: https://github.com/johcodoceo/AprendoIAJugandoSantiago.git
+Tablero Trello: https://trello.com/invite/b/6ad58e1411b90b4fb004417b/ATTI51d79994286a02c110f72b99cc46d1f2FCE131BB/aprendo-ia-jugando-en-santiago-ep2
 
 > **Etapa 12**: preparación de entrega y colaboración. No se alteró la lógica de la aplicación probada con GPS y selfie CameraX en teléfonos Samsung. `applicationId`, `versionCode` y **Room v8** se mantienen.
 
@@ -84,3 +81,19 @@ Los commits, revisiones y estados del tablero tienen que reflejar **trabajo real
 - Las credenciales `123` existen **sólo por exigencia del caso académico**; no deben reutilizarse en producción.
 - La selfie comprueba rostro + QR, pero no identidad ni ubicación física.
 - Nunca subir a GitHub `local.properties`, llaves de firma ni secretos.
+
+---
+
+## Actualización visual solicitada por el docente (octubre 2026)
+
+- Registro de jugador con **correo**, **teléfono** y **dirección opcional**; guardado local mediante Room v9 con migración para usuarios existentes.
+- Diseño actualizado, botones principales degradados, celebración animada de recompensa QR y mapa limitado al área de Santiago.
+- **Fotografías locales** de seis lugares, incluidas en la app y disponibles sin internet. Portada del usuario en Bienvenida y Dashboard. Ver [`CREDITOS_FOTOGRAFIAS.md`](CREDITOS_FOTOGRAFIAS.md).
+- Guía de cambios y pruebas: [`MEJORAS_DOCENTE_OCTUBRE_2026.md`](MEJORAS_DOCENTE_OCTUBRE_2026.md).
+
+> Este proyecto aún requiere sincronización Gradle, compilación y pruebas de integración en Android Studio. No desinstalar la versión anterior antes de comprobar la migración de Room 8 a 9.
+
+
+## Diseño y recursos visuales offline (versión 1.13)
+
+Incluye seis fotografías locales de monumentos de Santiago (no fotografías documentales), accesos con botones unificados y Dashboard renovado. No necesitan internet para mostrarse. Ver `MEJORAS_VISUALES_FINAL.md` y `CREDITOS_FOTOGRAFIAS.md`.

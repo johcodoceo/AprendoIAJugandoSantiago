@@ -10,6 +10,7 @@ import android.location.Location
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -52,6 +54,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
@@ -61,16 +64,23 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import cl.triskeledu.aprendoia.data.local.MapPointEntity
+import cl.triskeledu.aprendoia.ui.components.PlacePhoto
 import cl.triskeledu.aprendoia.domain.GeoDistance
 import cl.triskeledu.aprendoia.ui.components.PlayerBottomNavigation
 import cl.triskeledu.aprendoia.ui.components.PlayerTab
 import cl.triskeledu.aprendoia.platform.DeviceLocation
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
+import org.osmdroid.util.BoundingBox
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 
 private val centerSantiago = GeoPoint(-33.4392, -70.6490)
+// Área de exploración: impide arrastrar el mapa a lugares lejanos o fuera del contenedor.
+private val santiagoBounds = BoundingBox(-33.25, -70.45, -33.65, -70.93)
+private fun inSantiago(lat: Double, lon: Double) =
+    lat in santiagoBounds.latSouth..santiagoBounds.latNorth &&
+        lon in santiagoBounds.lonWest..santiagoBounds.lonEast
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -98,8 +108,13 @@ fun SantiagoMapScreen(
             setMultiTouchControls(true)
             controller.setZoom(14.2)
             controller.setCenter(centerSantiago)
-            setMinZoomLevel(4.0)
-            setMaxZoomLevel(19.0)
+            setMinZoomLevel(12.0)
+            setMaxZoomLevel(18.5)
+            setScrollableAreaLimitDouble(santiagoBounds)
+            setHorizontalMapRepetitionEnabled(false)
+            setVerticalMapRepetitionEnabled(false)
+            // La vista nativa no puede dibujar fuera de sus propios bordes redondeados.
+            clipToOutline = true
         }
     }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -134,8 +149,13 @@ fun SantiagoMapScreen(
                     if (result.isFromMockProvider) " · simulada" else ""
                 )
             if (result != null) {
-                map.controller.animateTo(GeoPoint(result.latitude, result.longitude))
-                map.controller.setZoom(15.0)
+                if (inSantiago(result.latitude, result.longitude)) {
+                    map.controller.animateTo(GeoPoint(result.latitude, result.longitude))
+                    map.controller.setZoom(15.0)
+                } else {
+                    locationMessage = "GPS correcto: %.4f, %.4f. Estás fuera del mapa de Santiago; toca 'Volver a Santiago'.".format(
+                        Locale.US, result.latitude, result.longitude)
+                }
             }
         }
     }
@@ -197,7 +217,9 @@ fun SantiagoMapScreen(
                     }
                 }
             }
-            Box(Modifier.fillMaxWidth().weight(1f).padding(top = 8.dp)) {
+            Box(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 12.dp, vertical = 8.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f), RoundedCornerShape(20.dp))) {
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
                     factory = { map },
@@ -213,7 +235,7 @@ fun SantiagoMapScreen(
                             }
                             mapView.overlays.add(marker)
                         }
-                        location?.let { fix ->
+                        location?.takeIf { inSantiago(it.latitude, it.longitude) }?.let { fix ->
                             mapView.overlays.add(Marker(mapView).apply {
                                 position = GeoPoint(fix.latitude, fix.longitude)
                                 title = "Tu ubicación aproximada"
@@ -246,7 +268,7 @@ fun SantiagoMapScreen(
                 }
             }
             LazyColumn(
-                modifier = Modifier.fillMaxWidth().height(178.dp).padding(horizontal = 12.dp),
+                modifier = Modifier.fillMaxWidth().height(158.dp).padding(horizontal = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(7.dp)
             ) {
                 if (visiblePoints.isEmpty()) item {
@@ -259,7 +281,7 @@ fun SantiagoMapScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Icon(Icons.Default.LocationOn, null, tint = MaterialTheme.colorScheme.primary)
+                            PlacePhoto(point.title, Modifier.height(54.dp).width(72.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(point.title, style = MaterialTheme.typography.titleSmall)
                                 Text("${if (point.id in discoveredPointIds) "QR completado" else "QR pendiente"} · ${if (point.touristSpot) "Hito turístico" else "Punto cultural"}",
