@@ -15,6 +15,7 @@
         android:allowBackup="false"
         android:label="Aprendo IA Jugando en Santiago"
         android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.AprendoIA">
         <!-- Permite a la cámara de Samsung escribir en un archivo temporal seguro. -->
         <provider

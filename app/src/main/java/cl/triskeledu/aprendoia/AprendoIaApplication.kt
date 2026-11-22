@@ -30,6 +30,13 @@ import kotlinx.coroutines.launch
 import org.osmdroid.config.Configuration
 
 class AprendoIaApplication : Application() {
+    val retosOnlineRepository: cl.triskeledu.aprendoia.data.repository.RetosOnlineRepository by lazy {
+        cl.triskeledu.aprendoia.data.repository.RetosOnlineRepositoryImpl(cl.triskeledu.aprendoia.data.remote.RedCliente.retos)
+    }
+    val climaRepository: cl.triskeledu.aprendoia.data.repository.ClimaRepository by lazy {
+        cl.triskeledu.aprendoia.data.repository.ClimaRepositoryImpl(cl.triskeledu.aprendoia.data.remote.RedCliente.clima)
+    }
+
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val database by lazy {
         Room.databaseBuilder(applicationContext, AppDatabase::class.java, "aprendo_ia.sqlite")

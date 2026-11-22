@@ -42,6 +42,8 @@ import cl.triskeledu.aprendoia.ui.screen.ManagePlacesScreen
 import cl.triskeledu.aprendoia.ui.screen.ManageCapsulesScreen
 import cl.triskeledu.aprendoia.ui.screen.StaffQrScreen
 import cl.triskeledu.aprendoia.ui.viewmodel.CatalogManagementViewModel
+import cl.triskeledu.aprendoia.ui.viewmodel.RetosOnlineViewModel
+import cl.triskeledu.aprendoia.ui.screen.RetosOnlineScreen
 import cl.triskeledu.aprendoia.ui.screen.WelcomeScreen
 import cl.triskeledu.aprendoia.ui.screen.ProfileScreen
 import cl.triskeledu.aprendoia.ui.screen.StaffProfileScreen
@@ -67,6 +69,7 @@ private object Destinations {
     const val REGISTER = "register"
     const val SELECT = "selection"
     const val DASHBOARD = "dashboard"
+    const val RETOS_ONLINE = "retos-online"
     const val PROGRESS = "progress"
     const val PROFILE = "profile"
     const val NOTIFICATIONS = "notifications"
@@ -101,6 +104,7 @@ fun AprendoIaNavigation(
     profileVm: ProfileViewModel,
     noticesVm: NotificationsViewModel,
     catalogVm: CatalogManagementViewModel,
+    retosVm: RetosOnlineViewModel,
     pendingNotice: StateFlow<NotificationLaunch?>,
     onNoticeHandled: () -> Unit
 ) {
@@ -118,6 +122,7 @@ fun AprendoIaNavigation(
     val learningState by learningVm.state.collectAsStateWithLifecycle()
     val profileSettings by profileVm.state.collectAsStateWithLifecycle()
     val noticesState by noticesVm.state.collectAsStateWithLifecycle()
+    val retosState by retosVm.state.collectAsStateWithLifecycle()
     val catalogBusy by catalogVm.busy.collectAsStateWithLifecycle()
     val catalogMessage by catalogVm.message.collectAsStateWithLifecycle()
     val incomingNotice by pendingNotice.collectAsStateWithLifecycle()
@@ -253,8 +258,25 @@ fun AprendoIaNavigation(
                 onOpenProgress = { nav.navigate(Destinations.PROGRESS) },
                 onOpenProfile = { nav.navigate(Destinations.PROFILE) },
                 onOpenNotifications = { nav.navigate(Destinations.NOTIFICATIONS) },
+                onOpenRetosOnline = { nav.navigate(Destinations.RETOS_ONLINE) },
                 unreadNotifications = currentNoticesState.unread
             ) else SessionUnavailable()
+        }
+        composable(Destinations.RETOS_ONLINE) {
+            if (session != null) {
+                LaunchedEffect(Unit) {
+                    retosVm.cargarRetos()
+                    retosVm.cargarClima()
+                }
+                RetosOnlineScreen(
+                    state = retosState,
+                    onBack = { nav.popBackStack() },
+                    onRetry = retosVm::cargarRetos,
+                    onRefreshClima = retosVm::cargarClima,
+                    onSave = retosVm::guardar,
+                    onDelete = retosVm::eliminar
+                )
+            } else SessionUnavailable()
         }
         composable(Destinations.PROGRESS) {
             val player = players.firstOrNull { it.id == activePlayerId }
@@ -307,6 +329,7 @@ fun AprendoIaNavigation(
                     onOpenMap = { nav.navigate(Destinations.MAP) },
                     onManagePlaces = { catalogVm.clearMessage(); nav.navigate(Destinations.MANAGE_PLACES) },
                     onManageCapsules = { catalogVm.clearMessage(); nav.navigate(Destinations.MANAGE_CAPSULES) },
+                    onOpenRetosOnline = { nav.navigate(Destinations.RETOS_ONLINE) },
                     onOpenProfile = { nav.navigate(Destinations.PROFILE) },
                     onOpenNotifications = { nav.navigate(Destinations.NOTIFICATIONS) },
                     unreadNotifications = currentNoticesState.unread,

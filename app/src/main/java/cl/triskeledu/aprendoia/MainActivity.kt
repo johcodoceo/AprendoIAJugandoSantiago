@@ -22,6 +22,7 @@ import cl.triskeledu.aprendoia.ui.viewmodel.VideoViewModel
 import cl.triskeledu.aprendoia.ui.viewmodel.SelfieViewModel
 import cl.triskeledu.aprendoia.ui.viewmodel.ProfileViewModel
 import cl.triskeledu.aprendoia.ui.viewmodel.CatalogManagementViewModel
+import cl.triskeledu.aprendoia.ui.viewmodel.RetosOnlineViewModel
 
 class MainActivity : ComponentActivity() {
     private val pendingNotification = MutableStateFlow<NotificationLaunch?>(null)
@@ -55,6 +56,7 @@ class MainActivity : ComponentActivity() {
                 profileFactory = ProfileViewModel.factory(app.preferencesRepository),
                 noticesFactory = NotificationsViewModel.factory(app.notificationsRepository, app.notificationPublisher),
                 catalogFactory = CatalogManagementViewModel.factory(app.catalogManagementRepository),
+                retosFactory = RetosOnlineViewModel.factory(app.retosOnlineRepository, app.climaRepository),
                 pendingNotice = pendingNotification,
                 onNoticeHandled = {
                     pendingNotification.value = null
@@ -77,6 +79,7 @@ private fun AppRoot(
     profileFactory: androidx.lifecycle.ViewModelProvider.Factory,
     noticesFactory: androidx.lifecycle.ViewModelProvider.Factory,
     catalogFactory: androidx.lifecycle.ViewModelProvider.Factory,
+    retosFactory: androidx.lifecycle.ViewModelProvider.Factory,
     pendingNotice: StateFlow<NotificationLaunch?>,
     onNoticeHandled: () -> Unit
 ) {
@@ -89,8 +92,9 @@ private fun AppRoot(
     val profileVm: ProfileViewModel = viewModel(factory = profileFactory)
     val noticesVm: NotificationsViewModel = viewModel(factory = noticesFactory)
     val catalogVm: CatalogManagementViewModel = viewModel(factory = catalogFactory)
+    val retosVm: RetosOnlineViewModel = viewModel(factory = retosFactory)
     AprendoIaTheme {
         AprendoIaNavigation(vm, mapVm, qrVm, videoVm, learningVm, selfieVm, profileVm,
-            noticesVm, catalogVm, pendingNotice, onNoticeHandled)
+            noticesVm, catalogVm, retosVm, pendingNotice, onNoticeHandled)
     }
 }

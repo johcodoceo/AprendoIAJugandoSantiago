@@ -1,11 +1,29 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
+    id("jacoco")
+
 }
 
+val firmaPrivada = Properties()
+val archivoFirma = rootProject.file("keystore.properties")
+if (archivoFirma.exists()) archivoFirma.inputStream().use { firmaPrivada.load(it) }
+
 android {
+    signingConfigs {
+        if (firmaPrivada.isNotEmpty()) {
+            create("academica") {
+                storeFile = rootProject.file(requireNotNull(firmaPrivada.getProperty("storeFile")))
+                storePassword = firmaPrivada.getProperty("storePassword")
+                keyAlias = firmaPrivada.getProperty("keyAlias")
+                keyPassword = firmaPrivada.getProperty("keyPassword")
+            }
+        }
+    }
     namespace = "cl.triskeledu.aprendoia"
     compileSdk = 35
 
@@ -13,13 +31,21 @@ android {
         applicationId = "cl.triskeledu.aprendoia"
         minSdk = 26
         targetSdk = 35
-        versionCode = 19
-        versionName = "1.14-fotos-usuario-ui"
+        versionCode = 20
+        versionName = "1.15-ep4-retos-online"
+        buildConfigField("String", "RETOS_BASE_URL", "\"${providers.gradleProperty("aprendoApiBaseUrl").orElse("http://10.0.2.2:8080/").get()}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug {
+            enableUnitTestCoverage = true
+            enableAndroidTestCoverage = true
+        }
         release {
+            // La firma release se configura en Android Studio (Build > Generate Signed Bundle / APK).
+            // Nunca versionar contraseñas o una clave privada de distribución en GitHub.
+            if (firmaPrivada.isNotEmpty()) signingConfig = signingConfigs.getByName("academica")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
@@ -29,7 +55,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
 }
 
@@ -74,7 +100,113 @@ dependencies {
     implementation("androidx.room:room-ktx:2.6.1")
     ksp("androidx.room:room-compiler:2.6.1")
 
+    // APIs externas y microservicio propio: dos instancias de Retrofit.
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
+    testImplementation("io.mockk:mockk:1.13.13")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
+    androidTestImplementation(composeBom)
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303") // JSONObject real en pruebas JVM
+
+
+}
+
+tasks.register<org.gradle.testing.jacoco.tasks.JacocoReport>(
+    "informeLogicaCombinada"
+) {
+    dependsOn(
+        "createDebugUnitTestCoverageReport",
+        "createDebugAndroidTestCoverageReport"
+    )
+
+    // Incluimos las tres áreas de lógica evaluadas.
+    // No excluimos métodos de negocio sin probar.
+    val paquetes = listOf(
+        "cl/triskeledu/aprendoia/domain/**",
+        "cl/triskeledu/aprendoia/data/repository/**",
+        "cl/triskeledu/aprendoia/ui/viewmodel/**"
+    )
+
+    classDirectories.setFrom(
+        files(
+            fileTree(
+                layout.buildDirectory.dir(
+                    "tmp/kotlin-classes/debug"
+                ).get().asFile
+            ) {
+                include(paquetes)
+            },
+            fileTree(
+                layout.buildDirectory.dir(
+                    "intermediates/javac/debug/" +
+                            "compileDebugJavaWithJavac/classes"
+                ).get().asFile
+            ) {
+                include(paquetes)
+            }
+        )
+    )
+
+    sourceDirectories.setFrom(
+        files("src/main/java", "src/main/kotlin")
+    )
+
+    // Archivos de cobertura JVM e instrumentada.
+    executionData.setFrom(
+        fileTree(layout.buildDirectory.get().asFile) {
+            include(
+                "outputs/unit_test_code_coverage/" +
+                        "debugUnitTest/**/*.exec"
+            )
+            include("jacoco/testDebugUnitTest.exec")
+            include(
+                "outputs/code_coverage/" +
+                        "debugAndroidTest/connected/**/*.ec"
+            )
+        }
+    )
+
+    doFirst {
+        val datos = executionData.files
+            .filter { it.exists() && it.length() > 0L }
+
+        check(datos.any { it.extension == "exec" }) {
+            "No se encontró cobertura JVM (.exec)."
+        }
+
+        check(datos.any { it.extension == "ec" }) {
+            "No se encontró cobertura instrumentada (.ec)."
+        }
+
+        println("Archivos de cobertura utilizados:")
+        datos.forEach { println(it.absolutePath) }
+
+        check(classDirectories.files.isNotEmpty()) {
+            "No se encontraron clases de lógica compiladas."
+        }
+    }
+
+    reports {
+        html.required.set(true)
+        xml.required.set(true)
+
+        html.outputLocation.set(
+            layout.buildDirectory.dir(
+                "reports/jacoco/logicaCombinada/html"
+            )
+        )
+        xml.outputLocation.set(
+            layout.buildDirectory.file(
+                "reports/jacoco/logicaCombinada/report.xml"
+            )
+        )
+    }
 }

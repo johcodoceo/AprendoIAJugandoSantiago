@@ -55,6 +55,7 @@ fun StaffScreen(
     onOpenMap: () -> Unit,
     onManagePlaces: () -> Unit,
     onManageCapsules: () -> Unit,
+    onOpenRetosOnline: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenNotifications: () -> Unit,
     unreadNotifications: Int,
@@ -88,6 +89,9 @@ fun StaffScreen(
                     Button(onClick = onOpenNotifications) {
                         Icon(Icons.Default.Notifications, null)
                         Text("  Notificaciones ($unreadNotifications)")
+                    }
+                    Button(onClick = onOpenRetosOnline, modifier = Modifier.fillMaxWidth()) {
+                        Text("Administrar retos remotos (Spring Boot)")
                     }
                     Button(onClick = onManagePlaces, modifier = Modifier.fillMaxWidth()) {
                         Text("Administrar lugares de Santiago")
@@ -132,6 +136,9 @@ fun StaffScreen(
                 Card {
                     Text("Crea y edita cápsulas educativas en borrador. Admin las revisa y publica para activar el QR.",
                         modifier = Modifier.padding(20.dp))
+                }
+                Button(onClick = onOpenRetosOnline, modifier = Modifier.fillMaxWidth()) {
+                    Text("Retos remotos y clima (API REST)")
                 }
                 Button(onClick = onManageCapsules, modifier = Modifier.fillMaxWidth()) {
                     Text("Crear y editar cápsulas educativas")

@@ -48,6 +48,7 @@ fun DashboardScreen(
     onOpenProgress: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenNotifications: () -> Unit,
+    onOpenRetosOnline: () -> Unit,
     unreadNotifications: Int
 ) {
     val displayScore = remember { mutableIntStateOf(0) }
@@ -134,6 +135,11 @@ fun DashboardScreen(
                 fontWeight = FontWeight.Bold)
             AdventureButton("Explorar lugares de Santiago", onOpenMap, Modifier.fillMaxWidth())
             AdventureButton("Escanear QR y ganar puntos", onOpenScanner, Modifier.fillMaxWidth())
+            AppSecondaryButton(onClick = onOpenRetosOnline, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.Cloud, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text("Retos en línea y clima de Santiago")
+            }
             AppSecondaryButton(onClick = onOpenCollection, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Default.CollectionsBookmark, contentDescription = null)
                 Spacer(Modifier.width(8.dp))

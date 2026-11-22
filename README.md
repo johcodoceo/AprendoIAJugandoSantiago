@@ -1,99 +1,233 @@
 # Aprendo IA Jugando en Santiago
 
-Aplicación móvil educativa del caso de **Triskeledu SpA**. Permite descubrir lugares de Santiago mediante QR, acceder a cápsulas de IA y obtener puntos por actividades turísticas. Proyecto académico de la asignatura **DSY1105 – Desarrollo de Aplicaciones Móviles, Evaluación Parcial 2 (EP2)**.
+**Asignatura:** DSY1105 - Desarrollo de Aplicaciones Móviles
+**Evaluación:** Control 3 - Evaluación Parcial 4
+**Tecnologías:** Kotlin, Jetpack Compose, Room, Retrofit y Spring Boot
+**Integrantes:** [Completar integrantes]
+**GitHub Android:** [Agregar enlace]
+**GitHub Backend:** [Agregar enlace]
+**Trello:** [Agregar enlace]
 
-## Integrantes y entrega
+## 1. Descripción
 
-Asignatura: DSY1105 — Desarrollo de Aplicaciones Móviles (EP2).
-Sección / equipo: 006D / Selección Chilena 2014.
-Integrante 1: Johan Codoceo Carvajal Repositorio GitHub: https://github.com/johcodoceo/AprendoIAJugandoSantiago.git
-Tablero Trello: https://trello.com/invite/b/6ad58e1411b90b4fb004417b/ATTI51d79994286a02c110f72b99cc46d1f2FCE131BB/aprendo-ia-jugando-en-santiago-ep2
+Aprendo IA Jugando en Santiago es una aplicación móvil educativa que combina aprendizaje sobre inteligencia artificial, exploración urbana y actividades interactivas en lugares de Santiago de Chile.
 
-> **Etapa 12**: preparación de entrega y colaboración. No se alteró la lógica de la aplicación probada con GPS y selfie CameraX en teléfonos Samsung. `applicationId`, `versionCode` y **Room v8** se mantienen.
+Los usuarios pueden recorrer un mapa, descubrir códigos QR, consultar cápsulas educativas, registrar actividades, obtener puntos y revisar su progreso.
 
-## Tecnologías
+La aplicación también integra retos remotos mediante un microservicio REST desarrollado con Spring Boot y datos meteorológicos de Open-Meteo.
 
-Kotlin, Jetpack Compose, MVVM, Room sobre SQLite, StateFlow, Navigation Compose, CameraX, ML Kit (QR y rostro), OpenStreetMap/osmdroid, Fused Location Provider y notificaciones locales de Android.
+## 2. Objetivo
 
-## Funcionalidades principales
+Desarrollar una aplicación Android funcional que integre interfaz moderna, persistencia de datos, consumo de servicios REST, arquitectura MVVM, pruebas automatizadas y un APK firmado digitalmente.
 
-1. Bienvenida, registro, selección e ingreso de varios jugadores con datos separados.
-2. Roles de demostración: **Admin / 123**, **GenCont / 123** y Clientes registrados.
-3. Dashboard, mapa de Santiago, ubicación GPS y detalle de puntos.
-4. Cámara integrada para QR: **+10 puntos una sola vez por QR/jugador**.
-5. Reproducción de videos YouTube/MP4 y registro de visualizaciones.
-6. Selfie turística con CameraX integrada: requiere **rostro y QR correcto en la misma foto**, guarda foto válida y otorga **+100 puntos una vez por lugar/jugador**.
-7. Colección, historial, progreso de lugares y meta visual de 10.000 puntos.
-8. Perfil, preferencias y centro de notificaciones **locales**.
-9. Administración de lugares y publicación de cápsulas; GenCont edita borradores, Admin publica y genera QR.
+## 3. Funcionalidades
 
-## Abrir en Android Studio
+- Registro e inicio de sesión de usuarios.
+- Edición de perfiles y cambio de contraseña.
+- Roles de administrador y creador de contenido.
+- Mapa interactivo de Santiago.
+- Escaneo de códigos QR.
+- Cápsulas educativas en video.
+- Selfies turísticas y bonificaciones.
+- Puntajes, colección e historial de aprendizaje.
+- Notificaciones locales.
+- Administración de lugares y cápsulas.
+- CRUD de retos remotos.
+- Consulta meteorológica mediante Open-Meteo.
 
-1. Clonar el repositorio (o descomprimir el ZIP) y abrir la carpeta raíz del proyecto que contiene `settings.gradle.kts`.
-2. **Verificar la presencia de** `gradle/wrapper/gradle-wrapper.jar`. No venía en el ZIP original de las etapas; se debe copiar desde el **proyecto Android Studio ya funcional**, conservando su `gradle-wrapper.properties` y **subiendo el JAR oficial al repositorio**.
-3. Usar Android Studio con **JDK 17**, **SDK 35**; sincronizar Gradle con conexión a Internet.
-4. Ejecutar `app` en un dispositivo Android 8.0+ (`minSdk 26`). En Windows se puede usar `gradlew.bat`; en macOS/Linux, `./gradlew`.
-5. Si actualizas la aplicación existente, usar el mismo teléfono y la misma firma de depuración. **No desinstalar ni borrar datos** si se quiere conservar la BD local de etapas anteriores.
+## 4. Tecnologías
+
+| Tecnología | Función |
+|---|---|
+| Kotlin | Lenguaje principal |
+| Jetpack Compose | Interfaz de usuario |
+| MVVM | Arquitectura de aplicación |
+| Room / SQLite | Persistencia local |
+| Retrofit | Consumo de APIs REST |
+| Spring Boot | Microservicio de retos |
+| Open-Meteo | Datos meteorológicos |
+| CameraX / ML Kit | Cámara, QR y validación de imágenes |
+| osmdroid | Mapa interactivo |
+| JUnit / MockK | Pruebas unitarias |
+| AndroidX Test | Pruebas instrumentadas |
+| JaCoCo | Cobertura de código |
+| GitHub / Trello | Control de versiones y planificación |
+
+## 5. Arquitectura
+
+El proyecto organiza sus principales componentes en:
+
+- `ui/screen`: pantallas Compose.
+- `ui/viewmodel`: estados y lógica de presentación.
+- `domain`: reglas y validaciones de negocio.
+- `data/repository`: coordinación del acceso a datos.
+- `data/local`: entidades, DAO y Room.
+- `data/remote`: interfaces y modelos REST.
+- `platform`: servicios del dispositivo.
+
+**Flujo de operaciones remotas:**
+
+Compose → ViewModel → Repository → Retrofit → Spring Boot → Base de datos
+
+## 6. Servicios REST
+
+### Microservicio Spring Boot
+
+La aplicación administra retos mediante las siguientes operaciones:
+
+| Método | Operación |
+|---|---|
+| GET | Consultar retos |
+| POST | Crear reto |
+| PUT | Actualizar reto |
+| DELETE | Eliminar reto |
+
+**URL base para el emulador:** `http://10.0.2.2:8080/`
+
+Las rutas específicas deben comprobarse en las anotaciones Retrofit de `RetosApi`.
+
+### API externa Open-Meteo
+
+La aplicación utiliza Retrofit para consultar información meteorológica.
+
+**Sitio oficial:** https://open-meteo.com/
+
+La ruta y los parámetros concretos están definidos en la interfaz `ClimaApi`.
+
+## 7. Requisitos
+
+- Android Studio.
+- JDK 17.
+- Android SDK 35 para compilación.
+- Dispositivo Android API 26 o superior.
+- Conexión a Internet.
+- Backend Spring Boot en ejecución para utilizar el CRUD.
+
+Las pruebas instrumentadas fueron ejecutadas en un emulador Android API 37.
+
+## 8. Ejecución de la aplicación
+
+1. Abrir el proyecto en Android Studio.
+2. Esperar la sincronización de Gradle.
+3. Iniciar Spring Boot.
+4. Encender el emulador.
+5. Ejecutar el módulo `app`.
+6. Verificar navegación, CRUD y API externa.
+
+Para compilar:
 
 ```powershell
-.\gradlew.bat testDebugUnitTest
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assembleDebug
 ```
 
-Si el proyecto no sincroniza, verificar primero JDK, SDK y `gradle-wrapper.jar`. Un compilado correcto en el equipo debe verificarse; este ZIP no contiene un APK validado aquí.
+Para instalar el APK de depuración:
 
-## Demostración para la EP2
-
-- Registrar dos jugadores y comprobar validaciones.
-- Entrar como Admin, GenCont y Cliente y verificar permisos por rol.
-- Abrir mapa y usar **Mi ubicación** en un Samsung físico con permiso preciso.
-- Escanear QR: primer escaneo **+10**, repetido **+0**; cambiar de jugador.
-- Reproducir una cápsula, revisar colección e historial.
-- Tomar selfie con rostro + QR: primera válida **+100**, repetida **+0**.
-- Cambiar perfil, revisar persistencia y notificación local.
-
-Los códigos académicos están en [`QR_PRUEBA/`](QR_PRUEBA/). La evidencia de estas pruebas, con fecha/dispositivo, debe adjuntarse **solo después de ejecutarlas**.
-
-## Arquitectura
-
-```text
-app/src/main/java/cl/triskeledu/aprendoia/
-  data/local/        # Room: entidades, DAOs y migraciones hasta v8
-  data/repository/   # Acceso a datos y reglas de persistencia
-  domain/            # Validaciones y reglas de negocio
-  platform/          # CameraX, GPS, notificaciones, fotos, QR
-  ui/screen/         # Pantallas Compose
-  ui/viewmodel/      # MVVM, estado y lógica visual
-  ui/navigation/     # Rutas y navegación por roles
+```powershell
+adb install -r .\app\build\outputs\apk\debug\app-debug.apk
 ```
 
-## Colaboración y entrega
+La dirección `10.0.2.2` corresponde al computador anfitrión desde un emulador Android. En un dispositivo físico debe configurarse una dirección de red accesible.
 
-Consulta [`docs/GUIA_GITHUB_PASO_A_PASO.md`](docs/GUIA_GITHUB_PASO_A_PASO.md), [`docs/TABLERO_TRELLO.md`](docs/TABLERO_TRELLO.md), [`docs/CONTROL_EP2.md`](docs/CONTROL_EP2.md) y [`docs/REGISTRO_PRUEBAS.md`](docs/REGISTRO_PRUEBAS.md).
+## 9. Ejecución del backend
 
-Los commits, revisiones y estados del tablero tienen que reflejar **trabajo real** de cada integrante. La rúbrica asigna **20%** a colaboración GitHub + Trello. El equipo debe verificar la fecha del docente, entregar código fuente en AVA grupal y **activar AVA individual por persona**. Evitar cualquier cambio de repositorio después del cierre y antes de la defensa, según la pauta.
+Abrir el proyecto Spring Boot e iniciar su clase principal.
 
-## Limitaciones y requisitos futuros
+Si contiene Maven Wrapper:
 
-- El contenido creado se guarda en SQLite local; no se sincroniza entre teléfonos.
-- Las notificaciones son **locales**, no push remotas de Firebase (requisito del caso ampliado pendiente).
-- Los videos de ejemplo no sustituyen las **dos cápsulas asignadas por estudiante**, que requieren logo Triskeledu e introducción estipulada en el caso.
-- Las credenciales `123` existen **sólo por exigencia del caso académico**; no deben reutilizarse en producción.
-- La selfie comprueba rostro + QR, pero no identidad ni ubicación física.
-- Nunca subir a GitHub `local.properties`, llaves de firma ni secretos.
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
----
+Verificar que el servicio y su base de datos se encuentren disponibles antes de ejecutar las operaciones CRUD.
 
-## Actualización visual solicitada por el docente (octubre 2026)
+## 10. Pruebas automatizadas
 
-- Registro de jugador con **correo**, **teléfono** y **dirección opcional**; guardado local mediante Room v9 con migración para usuarios existentes.
-- Diseño actualizado, botones principales degradados, celebración animada de recompensa QR y mapa limitado al área de Santiago.
-- **Fotografías locales** de seis lugares, incluidas en la app y disponibles sin internet. Portada del usuario en Bienvenida y Dashboard. Ver [`CREDITOS_FOTOGRAFIAS.md`](CREDITOS_FOTOGRAFIAS.md).
-- Guía de cambios y pruebas: [`MEJORAS_DOCENTE_OCTUBRE_2026.md`](MEJORAS_DOCENTE_OCTUBRE_2026.md).
+### Pruebas JVM
 
-> Este proyecto aún requiere sincronización Gradle, compilación y pruebas de integración en Android Studio. No desinstalar la versión anterior antes de comprobar la migración de Room 8 a 9.
+```powershell
+.\gradlew.bat :app:testDebugUnitTest
+```
 
+### Pruebas instrumentadas
 
-## Diseño y recursos visuales offline (versión 1.13)
+Requieren un emulador encendido y desbloqueado.
 
-Incluye seis fotografías locales de monumentos de Santiago (no fotografías documentales), accesos con botones unificados y Dashboard renovado. No necesitan internet para mostrarse. Ver `MEJORAS_VISUALES_FINAL.md` y `CREDITOS_FOTOGRAFIAS.md`.
+```powershell
+.\gradlew.bat :app:connectedDebugAndroidTest
+```
+
+### Cobertura combinada
+
+```powershell
+.\gradlew.bat :app:informeLogicaCombinada
+```
+
+**Informe HTML:**
+
+`app/build/reports/jacoco/logicaCombinada/html/index.html`
+
+**Informe XML:**
+
+`app/build/reports/jacoco/logicaCombinada/report.xml`
+
+### Resultados de cobertura
+
+| Paquete | Instrucciones | Ramas |
+|---|---:|---:|
+| `domain` | 90 % | 69 % |
+| `ui.viewmodel` | 85 % | 72 % |
+| `data.repository` | 76 % | 54 % |
+| **Total combinado** | **84 %** | **65 %** |
+
+**Resultado:** 84 % de instrucciones cubiertas en los paquetes de lógica seleccionados.
+
+El resultado combina pruebas JVM e instrumentadas. No representa la cobertura global de toda la aplicación, porque no incluye pantallas Compose, navegación y otras clases fuera del alcance definido.
+
+## 11. APK firmado
+
+Se generó un APK release firmado digitalmente.
+
+**Nombre del archivo:** `app-release.apk`
+
+Procedimiento general:
+
+1. Build → Generate Signed Bundle / APK.
+2. Seleccionar APK.
+3. Elegir el archivo de firma `.jks`.
+4. Configurar el alias y sus credenciales.
+5. Seleccionar `release`.
+6. Generar y verificar el APK.
+
+La clave privada de firma y las contraseñas deben mantenerse seguras. No publicar secretos en repositorios públicos.
+
+**Evidencia:** agregar una captura de la generación del APK y de los archivos necesarios, sin revelar contraseñas.
+
+## 12. GitHub y Trello
+
+El proyecto debe contar con evidencia de colaboración real:
+
+- Commits realizados por los integrantes.
+- Repositorios de Android y backend.
+- Tareas asignadas en Trello.
+- Avance y responsables de las actividades.
+- Documentación del proceso de desarrollo.
+
+Agregar los enlaces reales en el encabezado del documento.
+
+## 13. Checklist de entrega
+
+- [ ] Aplicación Android funcional.
+- [ ] Backend Spring Boot operativo.
+- [ ] CRUD remoto comprobado.
+- [ ] API externa funcionando.
+- [ ] Pruebas JVM exitosas.
+- [ ] Pruebas instrumentadas exitosas.
+- [ ] Informe combinado JaCoCo del 84 %.
+- [ ] APK firmado.
+- [ ] Evidencias de GitHub y Trello.
+- [ ] README actualizado.
+- [ ] Entrega realizada dentro del plazo.
+
+## 14. Estado del proyecto
+
+El proyecto se encuentra preparado como avance funcional de la Evaluación Parcial 4 y como base para la defensa técnica individual de la Evaluación Parcial 5.
