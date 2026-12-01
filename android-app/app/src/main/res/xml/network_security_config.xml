@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- DEMO ACADEMICA: permitir HTTP solo en la red del laboratorio para Spring Boot.
+         Antes de publicar, usar HTTPS y retirar este permiso general. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

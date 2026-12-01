@@ -1,0 +1,33 @@
+APRENDO IA JUGANDO EN SANTIAGO — REGISTRO DE VERIFICACIONES E11
+
+FECHA DE REVISIÓN: 2026-10-16
+
+RESULTADO LOCAL:
+- python COMPROBACION_ETAPA11.py: 20 comprobaciones aprobadas.
+- Incluye ejecución de pruebas heredadas E3/E4/E5/E6/E8/E9/E10 con
+  SQL análogo, verificación de código y reglas del proyecto.
+- kotlinc + java: comprobación pura de CatalogVisibility: aprobada.
+- Se actualizaron DOS scripts heredados de E4/E5 para aceptar la
+  estructura actual de Migrations.kt y Room versión 8. No se cambió
+  ninguna sentencia SQL de migración del proyecto.
+
+CAMBIOS COMPROBADOS:
+- Filtro para ocultar borradores al jugador y conservar descubiertos.
+- Conteo de progreso usa los mismos lugares disponibles/descubiertos.
+- Protección de las seis cápsulas seed originales, que se vuelven a
+  sembrar si son borradas del SQLite al reiniciar.
+- UI no ofrece acción de borrado de las seis cápsulas demo.
+
+NO SE REALIZÓ:
+- Compilación Android (SDK Android ausente en este entorno).
+- Tests JUnit ejecutados por Gradle en Android Studio.
+- Instalación sobre base de datos real anterior en dispositivo.
+- Pruebas de cámara, QR, GPS, fotografía, videos o notificaciones del sistema.
+- Publicación real en GitHub o tablero Trello.
+- Entrega AVA o video de defensa.
+
+EJECUTAR EN EL EQUIPO DEL ALUMNO:
+ ./gradlew testDebugUnitTest
+ ./gradlew assembleDebug
+
+RECORDATORIO: reporte local aprobado NO es una nota ni certificación de EP2.
