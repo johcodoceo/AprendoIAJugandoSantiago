@@ -1,0 +1,34 @@
+# Archivos generados y rutas locales de Android Studio/Gradle
+.gradle/
+.idea/
+**/build/
+local.properties
+*.iml
+.DS_Store
+Thumbs.db
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Credenciales y claves privadas: nunca subir a un repositorio público
+*.jks
+*.keystore
+*.key
+*.pem
+*.p12
+*.pfx
+*.hprof
+.env
+.env.*
+
+# Binarios de compilación y trazas
+*.apk
+*.aab
+*.log
+
+# NO ignorar gradle/wrapper/gradle-wrapper.jar (es necesario para compilar)
+
+# Entrega EP4: material privado de firma y credenciales
+keystore.properties
+firma-ep4.jks
+backend-retos/data/

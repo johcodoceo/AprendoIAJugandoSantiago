@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS progress_event (
+ owner VARCHAR(64) NOT NULL, point_id BIGINT NOT NULL, kind VARCHAR(12) NOT NULL,
+ points INT NOT NULL, evidence_id VARCHAR(36), created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+ PRIMARY KEY(owner,point_id,kind), UNIQUE(evidence_id)
+);
