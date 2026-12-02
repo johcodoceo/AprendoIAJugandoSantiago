@@ -602,6 +602,12 @@ Organización propuesta: Pendientes, En proceso, En pruebas y Completado. Las ta
 
 Utilizar datos de prueba y ocultar credenciales y fotografías personales en evidencias públicas. No publicar resultados simulados como resultados de ejecución.
 
+### Evidencia Firma APK
+<img width="667" height="761" alt="image" src="https://github.com/user-attachments/assets/15214849-36dd-41f7-add1-38e813d3299d" />
+<img width="688" height="665" alt="image" src="https://github.com/user-attachments/assets/1fe1b9dd-c536-49cb-ae3e-35406668d0dd" />
+<img width="522" height="255" alt="image" src="https://github.com/user-attachments/assets/18266714-eca1-422d-93bc-353ba87525cd" />
+
+
 ### Control de versiones
 
 Usar `git status`, revisar cambios y realizar commits descriptivos. Ejemplos de mensajes de commits: `feat: integrar Eureka y API Gateway`, `feat: persistir selfies en H2`, `test: ampliar cobertura de sincronización`, `fix: corregir estado de error en RetosOnlineViewModel`, `docs: actualizar README y guía de instalación`. Son ejemplos, no commits que se afirme haber publicado.
