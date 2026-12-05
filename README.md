@@ -37,6 +37,7 @@ Proyecto académico de **DSY1105 — Desarrollo de Aplicaciones Móviles**, caso
 | Caso académico | Triskeledu SpA |
 | Sección / equipo | 006D / Selección Chilena 2014 |
 | Integrante registrado en el proyecto original | Johan Codoceo Carvajal |
+| RUT | 19.826.090-8 |
 | Versión Android configurada | `1.17-eureka-gateway` (`versionCode 22`) |
 | Identificador Android | `cl.triskeledu.aprendoia` |
 | Repositorio Android original | [GitHub](https://github.com/johcodoceo/AprendoIAJugandoSantiago) |
